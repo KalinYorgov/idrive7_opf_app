@@ -1,6 +1,6 @@
 # OPF Monitor for BMW iDrive 7 (and 8)
 
-The petrol counterpart of [sas46's DPF Monitor](https://github.com/sas46/idrive7_dpf_app) (in this workbench as `../idrive7-dpf-app/`): it shows the **petrol particulate filter** (OPF, *Ottopartikelfilter*) of a B48 / B58 / B38 engine on the MGU centre display. Same look, same page layout, same KOMBI notifications, built on the same iDrive 7 Kit.
+The petrol counterpart of [sas46's DPF Monitor](https://github.com/sas46/idrive7_dpf_app): it shows the **petrol particulate filter** (OPF, *Ottopartikelfilter*) of a B48 / B58 / B38 engine on the MGU centre display. Same look, same page layout, same KOMBI notifications, built on the same iDrive 7 Kit.
 
 **Status: tested only in the emulator and the G21 simulator, with demo data. Not yet run on a car.** The identifiers come from BMW's published SGBD for the petrol engine unit (see [Where the values come from](#where-the-values-come-from)); whether every one answers on your car is the first thing to check (Live data → Settings → *Live data: show raw replies*).
 
@@ -54,9 +54,7 @@ Not used yet: the DME's own regeneration log (`411F`, *Ringspeicher aktiver Rege
 
 ## Try it
 
-With the workbench's simulator (`../g21-sim`): `node server.js`, open http://localhost:8090, Apps → **OPF Monitor**. Without a car it switches to demo data after 8 s: a loop of town driving (soot builds up), a motorway stretch (the filter heats past 600 °C) and coasting (fuel cut, the soot burns), about two minutes per loop.
-
-On its own:
+In the emulator, on a computer (Node.js and Python 3):
 
 ```sh
 node kit/tools/emu.js idrive7_opf_app        # http://localhost:8077, rebuilds on save
@@ -64,12 +62,18 @@ node tests/regeneration-status.test.js
 node tests/app-json.test.js
 ```
 
-`kit/tools/emu.js` builds a preview-only package when there is no `oap-sdk/` (so no BMW SDK is needed to try it).
+`kit/tools/emu.js` builds a preview-only package when there is no `oap-sdk/` (so no BMW SDK is needed to try it). Without a car the app switches to demo data after 8 s: a loop of town driving (soot builds up), a motorway stretch (the filter heats past 600 °C) and coasting (fuel cut, the soot burns), about two minutes per loop.
 
-## Installing on the car (not done yet)
+## Installation
 
-As with the DPF Monitor: a rooted MGU with [MGU Store](https://github.com/robertnisipeanu/mgu-store). This folder is laid out as an MGU Store repo (`mgu-repo.json`, `mgu-store.json`, `apps/`, `kit/`), so it can be pushed to a repository of its own and added to MGU Store by its `owner/name`. An installable package needs the BMW OAP SDK from your own head unit in `oap-sdk/` (never commit it): `python3 kit/tools/build.py idrive7_opf_app`.
+Not yet tried on a car. As with the DPF Monitor: the head unit must be rooted with [MGU Store](https://github.com/robertnisipeanu/mgu-store) installed. Add this line as a repo in MGU Store:
+
+```text
+KalinYorgov/idrive7_opf_app
+```
+
+`mgu-repo.json` describes the source build (`kit/tools/build.py idrive7_opf_app` with the head unit's own OAP SDK). The BMW OAP SDK is not distributed here; to build a package yourself, extract it from your own head unit into `oap-sdk/` (`kit/tools/extract_sdk.js`) and never commit it.
 
 ## Credits and licensing
 
-Forked from [DPF Monitor](https://github.com/sas46/idrive7_dpf_app) 0.2.0 by sas46 (after 2bhacker9's prototype), MIT; see [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The iDrive 7 Kit (`kit/`) is cauliflowermossgrape's [idrive7-apps](https://github.com/cauliflowermossgrape/idrive7-apps) kit, MIT (`kit/LICENSE`); `kit/emu/` (the emulator's page) comes from idrive7-apps with this workbench's `?embed=1` patch. The Cluster Render client is Robert Nisipeanu's, MPL-2.0, unmodified.
+Forked from [DPF Monitor](https://github.com/sas46/idrive7_dpf_app) 0.2.0 by sas46 (after 2bhacker9's prototype), MIT; see [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The iDrive 7 Kit (`kit/`) is cauliflowermossgrape's [idrive7-apps](https://github.com/cauliflowermossgrape/idrive7-apps) kit, MIT (`kit/LICENSE`); `kit/emu/` (the emulator's page) comes from idrive7-apps, with an `?embed=1` mode added. The Cluster Render client is Robert Nisipeanu's, MPL-2.0, unmodified.

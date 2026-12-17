@@ -464,7 +464,7 @@
     "SETTINGS": 11
   },
   "description": "Petrol particulate filter (OPF): soot, ash, pressure, temperatures, overrun fuel cut, live data, regeneration history, background tracking, KOMBI alerts, 3D view and demo. Read-only. ID8 untested.",
-  "vendor": "workbench",
+  "vendor": "KalinYorgov",
   "loggingId": "OPF1",
   "iconGlyph": "OPF",
   "signals": {
