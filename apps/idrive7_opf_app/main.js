@@ -27,6 +27,7 @@ const ID7 = require('./id7');
 const { Notifications } = require('./cluster_notifications');
 const { BurnWatch, HOT_C } = require('./regeneration-status');
 const { drawDpf } = require('./illustration');
+const { dmeInfo } = require('./dme');
 
 const W = 1600, H = 520;
 const PAGES = ['Overview', 'Live data', 'History'];
@@ -250,7 +251,8 @@ mgu.run({
             if (!link.available) return 'Diagnostic link down';
             const r = (cfg[k] || []).map((c) => rd.raws[rd.key(c)]).filter(Boolean);
             if (!r.length) return 'Reading...';
-            if (r.every((x) => /NRC (31|11|12)/.test(x.why))) return 'Not available on this vehicle';
+            const dme = dmeInfo(live.variant);
+            if (r.every((x) => /NRC (31|11|12)/.test(x.why))) return dme && !dme.known ? 'Not available on this engine unit (' + dme.text + ')' : 'Not available on this vehicle';
             if (r.every((x) => x.why === 'no reply')) return 'No reply - is the ignition on?';
             return 'No reading from the engine unit';
         }
@@ -330,7 +332,9 @@ mgu.run({
                 ID7.stat(cv, P, x, y, 420 + pad / 2, Object.assign({ caption: 'History  -  last 5 min', sub: G.isNum(g.value) ? null : why(g.k) }, g));
             });
             cv.fillRect(1004 + pad, 52, 1, 440, P.line);
+            const dme = d.demo ? null : dmeInfo(d.variant);
             const rows = [
+                ['Engine unit', dme ? (dme.known ? 'Supported' : 'Unknown') : '--', dme && !dme.known ? P.warn : null],
                 ['Regeneration status', statusWord()],
                 ['Overrun fuel cut', cutText(d.fuelCut)],
                 ['After the filter', num(T(d.tAfter), 0, tU())],
@@ -341,7 +345,7 @@ mgu.run({
                 ['Distance until full of ash', km(d.ashKm)],
                 ['Pressure model correlation', num(d.dpCorr, 3)],
             ];
-            rows.forEach((r, i) => ID7.row(cv, P, 1030 + pad, 46 + i * 50, 530 + extra - pad, 50, r[0], r[1], { size: 21, valueSize: 23 }));
+            rows.forEach((r, i) => ID7.row(cv, P, 1030 + pad, 46 + i * 45, 530 + extra - pad, 45, r[0], r[1], { size: 21, valueSize: 23, valueColor: r[2] || undefined }));
         }
 
         /** Live data with "show raw replies": every identifier, its reply bytes and the value. */
@@ -358,7 +362,7 @@ mgu.run({
                 cv.text(NAMES[k], 56, y + 22, 18, P.text2);
                 cv.text(c ? DidReader.label(c) : '--', 560, y + 22, 18, P.dim);
                 cv.text(d.demo ? 'demo' : r ? (r.bytes ? r.bytes.split(' ').slice(0, 9).join(' ') : r.why) : 'not asked yet', 660, y + 22, 18, P.dim);
-                const shown = k === 'variant' && G.isNum(d.variant) ? d.variant.toString(16).toUpperCase().padStart(6, '0')
+                const shown = k === 'variant' && G.isNum(d.variant) ? dmeInfo(d.variant).text
                     : G.isNum(v) ? G.fmt(v, Math.abs(v) < 10 && v % 1 ? 3 : 1) + ' ' + (unit || '') : '--';
                 cv.text(shown, cv.w - 56, y + 22, 18, shown !== '--' ? P.text : P.dim, { align: 'right' });
                 cv.fillRect(40, y + 28, cv.w - 80, 1, P.line);

@@ -30,3 +30,11 @@ for (const k of ['language', 'show3d', 'backgroundMonitor', 'sootMax', 'rate', '
 }
 assert.ok(!settings.has('clusterRequested') && !settings.has('experimentalRegen'), 'no diesel-only settings');
 console.log('app.json ok');
+
+// the engine unit check: DME8FF_R indexes (B58 / B48 / B38) are known, others are not
+const { dmeInfo } = require(path.join(dir, 'dme.js'));
+assert.strictEqual(dmeInfo(null), null);
+assert.strictEqual(dmeInfo(0x0F26E8).known, true);
+assert.strictEqual(dmeInfo(0x0F26E8).text, 'DME8FF_R (0F26E8)');
+assert.strictEqual(dmeInfo(0x0F1FE8).known, false, 'a DDE 8.3 (diesel) is not');
+console.log('dme.js ok');

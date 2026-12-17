@@ -29,7 +29,9 @@ These thresholds are estimates, not BMW figures; they are constants at the top o
 
 ## Where the values come from
 
-Engine unit `0x12`, petrol DME 8.x (MDG1, SGBD `DME8FF_R`: B48 / B58 / B38 in the G series, which includes a 2020 G21 330i / 320i / M340i). Identifiers, sizes and scaling are from the public [EdiabasX SGBD reference for DME8FF_R](https://github.com/emdzej/ediabasx-docs-sgbd/blob/main/docs/sgbd/dme8ff_r.md); several of them are already read by idrive7-apps' *Live Data* and *Service* apps. They are in `apps/idrive7_opf_app/app.json` (`config.opf`), first candidate that answers wins:
+Engine unit `0x12`, petrol DME 8.x (MDG1, SGBD `DME8FF_R`: B48 / B58 / B38 in the G series, which includes a 2020 G21 330i / 320i / M340i). Identifiers, sizes and scaling are from the public [EdiabasX SGBD reference for DME8FF_R](https://github.com/emdzej/ediabasx-docs-sgbd/blob/main/docs/sgbd/dme8ff_r.md); several of them are already read by idrive7-apps' *Live Data* and *Service* apps. **Is it your engine unit?** Live data's first row says so: the app reads the engine unit's SGBD index (`F150`) and shows *Supported* when it is one of the 19 indexes idrive7-apps' Live Data maps to DME8FF_R (`dme.js`), *Unknown* otherwise (raw replies show the index). The G21 M340i's B58 is one of these engines. A car sold without an OPF (some markets) will have the engine unit but no filter values.
+
+They are in `apps/idrive7_opf_app/app.json` (`config.opf`), first candidate that answers wins:
 
 | Value | DID (candidates) | Scaling |
 |---|---|---|
