@@ -1,0 +1,9 @@
+{
+  "apps": {
+    "idrive7_opf_app": {
+      "title": "OPF Monitor",
+      "description": "Petrol particulate filter (OPF): soot, ash, pressure, temperatures, overrun fuel cut, live data, regeneration history, background tracking, KOMBI alerts, 3D view and demo. Read-only. ID8 untested.",
+      "author": "workbench"
+    }
+  }
+}
